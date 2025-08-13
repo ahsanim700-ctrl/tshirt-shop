@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>فروشگاه تیشرت محمد احسانی</title>
+  <style>
+    body { margin:0; padding:0; font-family:'Roboto',Arial,sans-serif; background:#f7f7f7; }
+    .header { background:#222; color:#fff; padding:20px 0; text-align:center; font-size:2em; letter-spacing:2px; }
+    .nav { background:#fff; box-shadow:0 2px 8px #0001; padding:10px 0; text-align:center; }
+    .nav a { color:#222; text-decoration:none; margin:0 18px; font-size:1.1em; transition:color 0.2s; }
+    .nav a:hover { color:#4285f4; }
+    .container { max-width:1100px; margin:30px auto; padding:20px; background:#fff; border-radius:12px; box-shadow:0 2px 8px #0001; }
+    .products { display:flex; justify-content:center; gap:32px; flex-wrap:wrap; }
+    .product { background:#fafafa; border-radius:8px; box-shadow:0 1px 4px #0002; padding:18px; width:220px; text-align:center; transition:transform 0.2s; }
+    .product:hover { transform:translateY(-6px) scale(1.03); box-shadow:0 4px 16px #0002; }
+    .product img { width:180px; height:180px; object-fit:cover; border-radius:6px; }
+    .product-title { font-size:1.1em; margin:14px 0 8px 0; }
+    .desc { color:#666; font-size:0.95em; margin-bottom:8px; min-height:36px; }
+    .price { color:#388e3c; font-size:1.2em; margin-bottom:10px; }
+    .btn-group { display:flex; justify-content:center; gap:8px; margin-bottom:8px; flex-wrap:wrap; }
+    .buy-btn, .cart-btn, .request-btn, .fav-btn { background:#4285f4; color:#fff; border:none; border-radius:4px; padding:8px 16px; font-size:1em; cursor:pointer; transition:background 0.2s; }
+    .cart-btn { background:#34a853; }
+    .request-btn { background:#fbbc05; color:#222; }
+    .fav-btn { background:#e53935; }
+    .buy-btn:hover { background:#2a65c7; }
+    .cart-btn:hover { background:#257a3a; }
+    .request-btn:hover { background:#e2a800; }
+    .fav-btn:hover { background:#b71c1c; }
+    .badge { background:#ff5252; color:#fff; border-radius:12px; padding:2px 8px; font-size:0.9em; margin-left:6px; }
+    .address { margin-top:30px; text-align:center; color:#555; font-size:1.1em; }
+    .footer { background:#222; color:#fff; text-align:center; padding:16px 0; margin-top:40px; border-radius:0 0 12px 12px; }
+    .cart-icon { position:fixed; top:24px; right:32px; background:#fff; border-radius:50%; box-shadow:0 2px 8px #0002; width:54px; height:54px; display:flex; align-items:center; justify-content:center; z-index:100; }
+    .cart-icon img { width:32px; }
+    .cart-count { position:absolute; top:8px; right:8px; background:#e53935; color:#fff; border-radius:50%; font-size:0.9em; width:22px; height:22px; display:flex; align-items:center; justify-content:center; }
+    .update-note {
+      position:fixed;
+      top:24px;
+      left:32px;
+      background:#fff3cd;
+      color:#856404;
+      border:1px solid #ffeeba;
+      border-radius:8px;
+      padding:12px 18px;
+      font-size:1em;
+      z-index:200;
+      box-shadow:0 2px 8px #0001;
+      max-width:260px;
+    }
+    .lang-switch {
+      position:fixed;
+      top:90px;
+      left:32px;
+      background:#fff;
+      border-radius:8px;
+      box-shadow:0 2px 8px #0001;
+      padding:8px 14px;
+      z-index:201;
+      font-size:1em;
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+    .lang-switch button {
+      background:#4285f4;
+      color:#fff;
+      border:none;
+      border-radius:4px;
+      padding:4px 10px;
+      cursor:pointer;
+      font-size:0.95em;
+      transition:background 0.2s;
+    }
+    .lang-switch button.active, .lang-switch button:hover {
+      background:#2a65c7;
+    }
+    @media (max-width: 800px) {
+      .products { flex-direction:column; align-items:center; }
+      .container { padding:8px; }
+      .update-note, .lang-switch { left:8px; right:auto; max-width:90vw; }
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css?family=Roboto:400,500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="update-note" id="updateNote">
+    سایت در حال آپدیت است و بزودی باز می‌گردد.<br>
+    The site is being updated and will be back soon.<br>
+    Die Seite wird aktualisiert und ist bald wieder online.
+  </div>
+  <div class="lang-switch">
+    <button onclick="setLang('fa')" id="btn-fa" class="active">فارسی</button>
+    <button onclick="setLang('de')" id="btn-de">Deutsch</button>
+    <button onclick="setLang('en')" id="btn-en">English</button>
+  </div>
+  <div class="cart-icon">
+    <img src="https://cdn-icons-png.flaticon.com/512/263/263142.png" alt="سبد خرید">
+    <div class="cart-count" id="cartCount">0</div>
+  </div>
+  <div class="header" id="siteTitle">فروشگاه تیشرت محمد احسانی</div>
+  <div class="nav" id="mainNav">
+    <a href="#">خانه</a>
+    <a href="#">محصولات</a>
+    <a href="#">درباره ما</a>
+    <a href="#">تماس با ما</a>
+  </div>
+  <div class="container">
+    <div class="products" id="productsList">
+      <div class="product">
+        <img src="https://images.pexels.com/photos/1004016/pexels-photo-1004016.jpeg?auto=compress&w=400&h=400&fit=crop" alt="تیشرت سفید">
+        <div class="product-title">تیشرت سفید ساده <span class="badge">جدید</span></div>
+        <div class="desc">تیشرت نخی با کیفیت بالا، مناسب برای تابستان.</div>
+        <div class="price">10 یورو</div>
+        <div class="btn-group">
+          <button class="buy-btn" onclick="buyNow('تیشرت سفید ساده', 10)">خرید مستقیم</button>
+          <button class="cart-btn" onclick="addToCart('تیشرت سفید ساده', 10)">افزودن به سبد</button>
+          <button class="fav-btn" onclick="addFav(this)">❤️</button>
+        </div>
+        <button class="request-btn" onclick="requestOrder('تیشرت سفید ساده')">درخواست خرید</button>
+      </div>
+      <div class="product">
+        <img src="https://images.pexels.com/photos/532220/pexels-photo-532220.jpeg?auto=compress&w=400&h=400&fit=crop" alt="تیشرت مشکی">
+        <div class="product-title">تیشرت مشکی کلاسیک</div>
+        <div class="desc">تیشرت کلاسیک مردانه، مناسب برای همه سنین.</div>
+        <div class="price">20 یورو</div>
+        <div class="btn-group">
+          <button class="buy-btn" onclick="buyNow('تیشرت مشکی کلاسیک', 20)">خرید مستقیم</button>
+          <button class="cart-btn" onclick="addToCart('تیشرت مشکی کلاسیک', 20)">افزودن به سبد</button>
+          <button class="fav-btn" onclick="addFav(this)">❤️</button>
+        </div>
+        <button class="request-btn" onclick="requestOrder('تیشرت مشکی کلاسیک')">درخواست خرید</button>
+      </div>
+      <div class="product">
+        <img src="https://images.pexels.com/photos/2983464/pexels-photo-2983464.jpeg?auto=compress&w=400&h=400&fit=crop" alt="تیشرت طرح دار">
+        <div class="product-title">تیشرت طرح دار</div>
+        <div class="desc">تیشرت با طرح مدرن و رنگی، مناسب جوانان.</div>
+        <div class="price">15 یورو</div>
+        <div class="btn-group">
+          <button class="buy-btn" onclick="buyNow('تیشرت طرح دار', 15)">خرید مستقیم</button>
+          <button class="cart-btn" onclick="addToCart('تیشرت طرح دار', 15)">افزودن به سبد</button>
+          <button class="fav-btn" onclick="addFav(this)">❤️</button>
+        </div>
+        <button class="request-btn" onclick="requestOrder('تیشرت طرح دار')">درخواست خرید</button>
+      </div>
+      <div class="product">
+        <img src="https://images.pexels.com/photos/532221/pexels-photo-532221.jpeg?auto=compress&w=400&h=400&fit=crop" alt="تیشرت زنانه">
+        <div class="product-title">تیشرت زنانه صورتی</div>
+        <div class="desc">تیشرت زنانه با رنگ صورتی ملایم و پارچه لطیف.</div>
+        <div class="price">18 یورو</div>
+        <div class="btn-group">
+          <button class="buy-btn" onclick="buyNow('تیشرت زنانه صورتی', 18)">خرید مستقیم</button>
+          <button class="cart-btn" onclick="addToCart('تیشرت زنانه صورتی', 18)">افزودن به سبد</button>
+          <button class="fav-btn" onclick="addFav(this)">❤️</button>
+        </div>
+        <button class="request-btn" onclick="requestOrder('تیشرت زنانه صورتی')">درخواست خرید</button>
+      </div>
+    </div>
+    <div class="address" id="shopAddress">
+      <strong>آدرس فروشگاه:</strong> اتریش، شهر لینز | تلفن: ۰۱۲۳۴۵۶۷۸۹ | ایمیل: info@mohammad-ehsani.com
+    </div>
+  </div>
+  <div class="footer" id="footerText">
+    © 2025 فروشگاه تیشرت محمد احسانی | تمامی حقوق محفوظ است.
+  </div>
+  <script>
+    let cartCount = 0;
+    function addToCart(name, price) {
+      cartCount++;
+      document.getElementById('cartCount').innerText = cartCount;
+      alert(name + " به سبد خرید اضافه شد!");
+    }
+    function buyNow(name, price) {
+      alert("شما در حال خرید " + name + " به قیمت " + price + " یورو هستید.");
+    }
+    function requestOrder(name) {
+      alert("درخواست خرید برای " + name + " ثبت شد. با شما تماس خواهیم گرفت.");
+    }
+    function addFav(btn) {
+      btn.innerText = "💖";
+      btn.disabled = true;
+      btn.title = "به علاقه‌مندی‌ها اضافه شد";
+    }
+
+    // زبان‌ها
+    const translations = {
+      fa: {
+        siteTitle: "فروشگاه تیشرت محمد احسانی",
+        nav: ['خانه', 'محصولات', 'درباره ما', 'تماس با ما'],
+        address: "<strong>آدرس فروشگاه:</strong> اتریش، شهر لینز | تلفن: ۰۱۲۳۴۵۶۷۸۹ | ایمیل: info@mohammad-ehsani.com",
+        footer: "© 2025 فروشگاه تیشرت محمد احسانی | تمامی حقوق محفوظ است.",
+        update: "سایت در حال آپدیت است و بزودی باز می‌گردد.<br>The site is being updated and will be back soon.<br>Die Seite wird aktualisiert und ist bald wieder online."
+      },
+      de: {
+        siteTitle: "Mohammad Ehsani T-Shirt Shop",
+        nav: ['Startseite', 'Produkte', 'Über uns', 'Kontakt'],
+        address: "<strong>Shop-Adresse:</strong> Österreich, Linz | Tel: 0123456789 | E-Mail: info@mohammad-ehsani.com",
+        footer: "© 2025 Mohammad Ehsani T-Shirt Shop | Alle Rechte vorbehalten.",
+        update: "Die Seite wird aktualisiert und ist bald wieder online.<br>سایت در حال آپدیت است و بزودی باز می‌گردد.<br>The site is being updated and will be back soon."
+      },
+      en: {
+        siteTitle: "Mohammad Ehsani T-Shirt Store",
+        nav: ['Home', 'Products', 'About Us', 'Contact'],
+        address: "<strong>Store Address:</strong> Austria, Linz | Phone: 0123456789 | Email: info@mohammad-ehsani.com",
+        footer: "© 2025 Mohammad Ehsani T-Shirt Store | All rights reserved.",
+        update: "The site is being updated and will be back soon.<br>سایت در حال آپدیت است و بزودی باز می‌گردد.<br>Die Seite wird aktualisiert und ist bald wieder online."
+      }
+    };
+
+    function setLang(lang) {
+      document.getElementById('siteTitle').innerText = translations[lang].siteTitle;
+      const navLinks = document.querySelectorAll('#mainNav a');
+      translations[lang].nav.forEach((txt, i) => navLinks[i].innerText = txt);
+      document.getElementById('shopAddress').innerHTML = translations[lang].address;
+      document.getElementById('footerText').innerText = translations[lang].footer;
+      document.getElementById('updateNote').innerHTML = translations[lang].update;
+      document.getElementById('btn-fa').classList.remove('active');
+      document.getElementById('btn-de').classList.remove('active');
+      document.getElementById('btn-en').classList.remove('active');
+      document.getElementById('btn-' + lang).classList.add('active');
+    }
+
+    // راه‌اندازی اولیه
+    setLang('fa');
+  </script>
+</body>
+</html>
